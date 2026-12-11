@@ -59,10 +59,14 @@ _Emitted only when Step 6 triggered. Omit entirely otherwise._
 - ...
 
 ## Inputs received
-<list only the buckets that have content: main req / AC / comments / related / PR / business notes>
+<list only the buckets that have content: main req / AC / comments / meetings / related / PR / business notes>
 
 ## Conflicts
 <only if conflicts exist between buckets; otherwise omit this section>
+
+## Acceptance scenarios
+- **<short name>** (<ticket AC / comment by X / <meeting file> [mm:ss]>; _PO to confirm_ when only a meeting supports it): Given <state>, When <action>, Then <observable result>
+- ...
 
 ## Search terms used
 <comma-separated, max 15>

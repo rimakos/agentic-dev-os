@@ -13,7 +13,7 @@ hints; the user (or `/os-init` / `/os-remove`) applies fixes.
 ## Shared contracts (identical across os-init / os-doctor / os-remove)
 
 **Modules.** `core` always installed; optional: `rtk`, `caveman`, `codegraph`,
-`statusline`, `plugins`, `metrics`. Each module's instructions (incl. its
+`statusline`, `plugins`, `metrics`, `factory`. Each module's instructions (incl. its
 Verify section) live at `<plugin-root>/modules/<name>/MODULE.md`; from this
 skill's base directory the plugin root is two levels up (`../../`).
 

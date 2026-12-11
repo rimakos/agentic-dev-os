@@ -47,10 +47,14 @@ Ask how to handle them: all of them, per comment, or specific instructions. Wait
 
 - **Replies:** one draft per thread, in the user's voice: what changed and where, or why not. The
   user posts them.
-- **Lessons:** for each comment, ask whether the next person would hit it again. If yes, it is a
-  candidate for the knowledge base (`memory.root` in `os-config.yaml`): name the page to add or fix
-  and the one-line fact with its evidence, for `/wrap` to file. A pattern about reviewing rather than
-  about the system goes to `review.lessons` as one line with the PR number.
+- **Lessons:** for each comment, ask whether we could have caught it ourselves: was it already in a
+  repo rule, a memory, the ticket, or a past comment by this reviewer? Then take the smallest step that
+  stops it coming back, in this order: nothing (a question, or the reviewer missed something); a log
+  line (a one-off); a rule on the page that owns the topic (`memory.root` in `os-config.yaml`), for
+  `/wrap` to file; a gate only when the reviewer has said it before or it is a written rule, a script
+  can see it, and run over past merged PRs it fires rarely and falsely almost never. Propose gates,
+  never add them unasked. A pattern about reviewing rather than about the system goes to
+  `review.lessons` as one line with the PR number.
 
 ## Report
 

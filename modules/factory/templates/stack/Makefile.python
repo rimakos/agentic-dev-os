@@ -1,0 +1,22 @@
+.PHONY: install lint test eval run migrate deploy
+
+install:
+	uv sync
+
+lint:
+	uv run ruff check src tests
+
+test:
+	uv run pytest -q
+
+eval:
+	@if [ -f eval/check.py ]; then uv run python eval/check.py; else echo "eval: no eval/check.py yet, see eval/README.md"; exit 1; fi
+
+run:
+	{{RUN_COMMAND}}
+
+migrate:
+	{{MIGRATE_COMMAND}}
+
+deploy:
+	{{DEPLOY_COMMAND}}

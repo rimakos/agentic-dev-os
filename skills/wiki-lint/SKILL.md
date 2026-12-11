@@ -21,6 +21,10 @@ Schema: `wiki/CLAUDE.md`. Read-only first; fixes only after user confirms.
 6. **Log drift**: files modified since last log entry without a log entry.
 7. **Evidence gaps**: claims without ✅/🟡/⬜; standing ⬜ items (e.g.
    message-bus topic ownership) re-surfaced as open questions.
+8. **Code drift**: only if `metrics/page_drift.py` exists, run
+   `python3 metrics/page_drift.py --all`: feature, repo and seam pages whose cited code another
+   ticket changed in production after the page's last edit. Re-read the code at the production
+   branch and fix the page, or add one dated line saying it still holds; either edit clears it.
 
 ## Output
 

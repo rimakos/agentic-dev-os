@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read({{DENY_PATH}}/**)",
+      "Edit({{DENY_PATH}}/**)",
+      "Bash(*{{DENY_BASH}}*)"
+    ]
+  }
+}

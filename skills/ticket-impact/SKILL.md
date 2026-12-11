@@ -41,6 +41,8 @@ Bucket each block: confirmed requirements, AC, comments, related-ticket influenc
 
 When the ticket belongs to an epic, read the epic description, its sibling tickets and any design doc they link before writing Open questions. A question the epic's author already answered there is an assumption with its source, not a question for them.
 
+Search the meeting transcripts in `wiki/raw/` for the ticket id and the feature's nouns (a spoken meeting rarely says the id). Requirements said in a refinement or standup and missing from the ticket go in a meetings bucket, each cited as `<file> [mm:ss]`; a transcript outranks any AI meeting summary. Then write Acceptance scenarios: one Given / When / Then per requirement from the AC, comments and meetings, each naming its source. A scenario only a meeting supports is marked for the product owner to confirm, and two sources that disagree go to Conflicts. These scenarios are what the tests assert and what `ticket-testing` checks.
+
 ### Step 2. Extract search terms
 
 Pull domain nouns, entity names, field names, routes/endpoints, UI labels, and business-rule keywords. Dedupe, cap at about 15, and show only the final list as one line.
@@ -113,6 +115,8 @@ Skip unless the working repo is listed under `repo_local_os` and its `rules_dir`
 Always append the repo's repeated-PR-mistakes known-issues doc, if it has one. List only files that exist under the `rules_dir`, and don't load the whole tree. Manual-test developer mode is for backend and contract validation, QA hand-off mode for business validation; emit both for full-stack tickets.
 
 When the workspace wiki has a product-rules page, load it and list under Business-rule notes every row that touches the ticket's domain nouns. Those rules live in neither the code nor the ticket.
+
+If `metrics/page_drift.py` exists, run `python3 metrics/page_drift.py <pages>` on every wiki page you loaded and put what it prints under Business-rule notes. Pages describe production: a PROD line means another ticket changed that code in production after the page was written, so re-read the code at the production branch before relying on the page; a PRE-PROD or TESTING line means that behaviour is about to change, so name the ticket in Open questions.
 
 ### Step 6. Cross-repo mini-spec
 

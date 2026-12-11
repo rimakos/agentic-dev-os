@@ -1,0 +1,22 @@
+.PHONY: install lint test eval run migrate deploy
+
+install:
+	npm ci
+
+lint:
+	npm run lint
+
+test:
+	npm test
+
+eval:
+	@if [ -f eval/check.mjs ]; then node eval/check.mjs; else echo "eval: no eval/check.mjs yet, see eval/README.md"; exit 1; fi
+
+run:
+	npm run dev
+
+migrate:
+	{{MIGRATE_COMMAND}}
+
+deploy:
+	{{DEPLOY_COMMAND}}

@@ -26,9 +26,18 @@ file times against it. The wiki schema is `wiki/CLAUDE.md`.
    op `wrap`, corrections the user flagged, mistakes you caught before they did, 1 if an ADR was
    written, skill or memory files patched, and pages touched in steps 3 and 4. Self-caught rising
    relative to user corrections is the signal that the setup is improving.
+   Only if `metrics/pr-metrics.tsv` exists: a ticket you own that reached a done-type state or
+   production since its row was written (or has no row) gets its row added or updated, including
+   `released` and `rework` (columns in `wiki/workflows/system-health.md`).
 6. **Fire rate.** Only if `metrics/skill-fire-rate.py` exists, and once per day: if today's date
    is not yet in `metrics/skill-fire-rate.tsv`, run
    `python3 metrics/skill-fire-rate.py 90 | tail -n +2 >> metrics/skill-fire-rate.tsv`.
+6b. **Gate passes.** Only if `metrics/gate-passes.tsv` exists: append one row per gate run this
+   session (spec grade, scenarios, QA bounce, review round), PASS or FAIL. A FAIL gets a
+   `cause_key`, reusing the key from `wiki/known-issues/spec-traps.md` when it is the same cause.
+   Then run `python3 metrics/spec_traps.py` and act on it: ADD A RULE becomes a line on that page,
+   RULE DID NOT STOP IT becomes a check script named on its line, QUIET lines are reviewed once a
+   month.
 7. **Log.** Append `## [YYYY-MM-DD] <op> | <session title>` with 2 to 4 bullets (what changed,
    which pages). If nothing changed, one bullet saying why, so the drift check resets.
 

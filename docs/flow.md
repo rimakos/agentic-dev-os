@@ -83,6 +83,16 @@ next ticket, closing the loop.
 - `/seed-test-data` — seed precondition rows directly in SQL so a tester lands at the
   test point. Pairs with `/ticket-testing`.
 
+## New repos: the factory (optional module)
+
+For a repo started from scratch. `/new-repo` gives it the baseline, and `/factory` builds each
+feature in this order: the spec, checked by `spec_check.py` with every spec trap answered; a person's
+approval; hidden scenarios written by a separate session outside the repo, with the spec gaps shown
+back; the build with tests; the scenarios run against the running app by another separate session,
+symptoms only; the results file.
+Every run is a row in `metrics/gate-passes.tsv`; `/wrap` runs `spec_traps.py`, which turns a cause
+seen on two features into a spec trap, so the next spec states it before the first pass.
+
 ## The rules that hold everywhere
 
 - **Evidence ranking:** production data / payloads / logs > code (file:line) > docs.

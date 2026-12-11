@@ -12,7 +12,7 @@ touch auto-memory content; confirm once before executing `--all`.
 ## Shared contracts (identical across os-init / os-doctor / os-remove)
 
 **Modules.** `core` plus optional `rtk`, `caveman`, `codegraph`, `statusline`,
-`plugins`, `metrics`. Each module's Remove instructions live at
+`plugins`, `metrics`, `factory`. Each module's Remove instructions live at
 `<plugin-root>/modules/<name>/MODULE.md`; from this skill's base directory the
 plugin root is two levels up (`../../`).
 

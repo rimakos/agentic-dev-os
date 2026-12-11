@@ -13,7 +13,7 @@ NEVER modify any repo's code; only OS files get written.
 ## Shared contracts (identical across os-init / os-doctor / os-remove)
 
 **Modules.** `core` is always installed. Optional, each asked y/n: `rtk`,
-`caveman`, `codegraph`, `statusline`, `plugins`, `metrics`. Each module's
+`caveman`, `codegraph`, `statusline`, `plugins`, `metrics`, `factory`. Each module's
 install/verify/remove instructions live at `<plugin-root>/modules/<name>/MODULE.md`;
 from this skill's base directory the plugin root is two levels up (`../../`).
 
@@ -159,6 +159,7 @@ one-line description and cost/benefit each:
 - `statusline` - Claude Code status line setup (visibility; cosmetic)
 - `plugins` - recommended plugin installs, incl. playwright + context7 (fewer wrong-API loops; more installed surface)
 - `metrics` - PR/ticket cycle-time tracking (trend data; needs periodic upkeep)
+- `factory` - spec-first pipeline for new repos: `/new-repo`, `/factory`, hidden scenarios outside the repos, specs that learn from failed passes (needs `metrics`)
 
 Core is not asked; it always installs. If the user intends to use
 `ticket-testing` and declines `plugins`, warn that playwright is required for it.

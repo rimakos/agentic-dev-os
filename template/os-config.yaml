@@ -85,6 +85,17 @@ environments:
       write_connection: ""
 
 # -----------------------------------------------------------------------------
+# releases — OPTIONAL. The branches that mark where a merged commit is, read by
+# metrics/page_drift.py. A commit on `prod` is in production, on `pre_prod` only it
+# goes out with the next release, on the repo's default branch only it is still in
+# testing. Wiki pages describe production, so only `prod` changes make a page stale.
+# Leave empty and every change reports as MERGED, with no stage.
+# -----------------------------------------------------------------------------
+releases:
+  prod: ""                         # e.g. origin/main or origin/master
+  pre_prod: ""                     # e.g. origin/beta or origin/staging; empty if none
+
+# -----------------------------------------------------------------------------
 # conventions — team working rules the skills enforce.
 # branch / commit / ticket_pattern are checked by modules/conventions/conventions.py
 # (`branch --check`, `commit-msg --check`), so they are written here and nowhere
@@ -128,3 +139,11 @@ memory:
 
 review:
   lessons: ""                      # patterns past reviewers flagged, e.g. reviews/lessons.md
+
+# -----------------------------------------------------------------------------
+# factory — OPTIONAL (factory module). Where the hidden acceptance scenarios
+# live: outside this workspace and every repo, so the sessions that build a
+# feature cannot read the checks it will be graded on.
+# -----------------------------------------------------------------------------
+factory:
+  scenarios_dir: ""                # default ~/factory-scenarios/<workspace folder name>

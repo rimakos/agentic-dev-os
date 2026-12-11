@@ -27,9 +27,17 @@ What the model cannot see on its own. Checks a script can run belong in a hook i
 - Unit tests that construct handlers directly don't prove DI wiring: boot the app and hit the path.
 - A test with a mocked external client proves which requests go out, not what the service does with
   them.
+- Build what the system owns (its own entities) fresh inside each test; mock what it doesn't own at
+  the client interface the code calls, answering in the real shape. A mocked repository never runs
+  the query, so includes and SQL translation are proven at runtime, not by a green unit test.
 
 ## Claims
 
+- Every tested criterion carries its level. **Real**: the app on existing data of the shape the
+  ticket is about, what the tester or user will see. **Fallback**: the app on a copy made for the
+  test because that shape was missing. **Simulated**: no app run (a query alone, a unit test, a
+  harness, a mock). Below Real, name the blocker in one line. A criterion that reaches no level goes
+  under Not tested with its reason; none is dropped.
 - A screenshot proves the tree it came from, not the pushed SHA.
 - A number belongs to what it was measured on. A test name states intent; the assertion must match
   it.

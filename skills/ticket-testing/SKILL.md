@@ -111,9 +111,9 @@ it. Never grant this skill write access to the DB.
 overrides the description).
 
 **<Subject name / id>** — <one-line scope>
-| Criterion (source) | UI value | DB-derived expected | ✓/✗ |
-|---|---|---|---|
-| <criterion> (desc / comment by X) | <ui> | <db calc> | ✓ |
+| Criterion (source) | UI value | DB-derived expected | Level | ✓/✗ |
+|---|---|---|---|---|
+| <criterion> (desc / comment by X) | <ui> | <db calc> | Real / Fallback: <blocker> / Simulated: <blocker> | ✓ |
 
 **Regression / edge** — <subject>: <what was asserted> ✓/✗
 

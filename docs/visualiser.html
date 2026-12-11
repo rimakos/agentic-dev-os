@@ -139,12 +139,12 @@
         <span class="clbl">Model rate ($/1M in · out)</span>
         <div class="price">
           <div class="seg" id="seg-model">
-            <button data-in="5" data-out="25" class="on">Opus 4.8</button>
-            <button data-in="3" data-out="15">Sonnet 5</button>
-            <button data-in="1" data-out="5">Haiku 4.5</button>
+            <button data-in="4" data-out="20" class="on">Opus 5.5</button>
+            <button data-in="2" data-out="10">Sonnet 5.5</button>
+            <button data-in="0.1" data-out="0.5">Haiku 5.5</button>
           </div>
-          <input id="pIn" value="5" title="input $/1M"> /
-          <input id="pOut" value="25" title="output $/1M">
+          <input id="pIn" value="4" title="input $/1M"> /
+          <input id="pOut" value="20" title="output $/1M">
         </div>
       </div>
     </div>
@@ -287,7 +287,7 @@ const EST = [
 const DIFF = [0.35, 0.6, 1.0, 1.8, 3.0];       // trivial..epic
 const DEEP_IN = 2.1, DEEP_OUT = 1.6;           // deep mode: subagent fan-out re-reads context
 const CACHE_FRAC = 0.45;                        // fraction of input served from prompt cache (0.1x price)
-const S = {diff:2, mode:0, path:'quick', pIn:5, pOut:25};
+const S = {diff:2, mode:0, path:'quick', pIn:4, pOut:20};
 
 const fmtTok = t => t>=1000 ? (t/1000).toFixed(t>=100000?0:1).replace(/\.0$/,'')+'M' : Math.round(t/1000)+'k';
 const fmtUsd = c => '$'+(c<10?c.toFixed(2):c.toFixed(1));

@@ -12,6 +12,7 @@ Catalog of every page. One line each. Updated on every ingest / decision / featu
 - [verification](known-issues/verification.md) — reading code and state, running things, claims, merges
 - [pr-review](known-issues/pr-review.md) — reading a PR by SHA, verifying findings
 - [repo-targeting](known-issues/repo-targeting.md) — which repo owns a change
+- [spec-traps](known-issues/spec-traps.md) — lessons from failed gate passes; every new spec reads it first
 
 ## Repos
 <!-- one line per repo page. Example: -->

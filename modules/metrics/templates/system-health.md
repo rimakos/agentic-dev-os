@@ -44,4 +44,9 @@ tail -20 metrics/system-health.tsv | column -t -s$'\t'
 
 Look for the trend, not single rows. Repeated `user_correction` spikes with
 `skill_patched` at 0 name the page to fix. `metrics/pr-metrics.tsv` sits
-alongside for per-PR cycle tracking (filled manually or by cron).
+alongside, one row per ticket you own, written by `/wrap`: dates for opened, in
+progress, testing, `done` (first done-type state) and `released` (first state that
+means production), so opened to released is idea to production. `rework` says why
+a ticket went backward: `-` never, `bug` the build missed the written requirement,
+`req` the requirement changed or was clarified after work started, `bug+req` both.
+A run of `req` points at specs that move, not at code quality.

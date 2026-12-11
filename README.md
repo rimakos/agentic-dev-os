@@ -77,7 +77,7 @@ verifies them; `/os-remove` uninstalls them cleanly via the install manifest
 | `codegraph` | semantic code graph: instant symbol/caller/impact lookups instead of file scans (needs the privately distributed binary; skip otherwise, the npm `codegraph` package is unrelated) |
 | `statusline` | ctxline-claude status line: model, context usage, session info |
 | `plugins` | baseline plugin pack: context7 + playwright |
-| `metrics` | self-measurement TSVs (session health, PR cycle time, skill fire rate) appended by `/wrap` |
+| `metrics` | self-measurement TSVs (session health, PR cycle time and rework cause, skill fire rate) appended by `/wrap`, and `page_drift.py`, which flags wiki pages whose cited code changed in production |
 | `repo-memory` | for a repo that already keeps a knowledge base and its own `/wrap`: hooks that make that `/wrap` happen, and a daily wrap-rate row; nothing written into the repo (installed by repo-memory mode, not asked) |
 
 ## Setup
@@ -141,6 +141,36 @@ hold the boundaries, and the wiki is the memory it writes to.
 5. If the plugin pack installed superpowers: `/plugin uninstall
    superpowers@claude-plugins-official`.
 6. Run `/os-doctor`.
+
+## What changed in 0.7.0
+
+- **Specs learn from failed passes.** Every gate run (spec check, tests, hidden scenarios, QA, review
+  round) is a row in `metrics/gate-passes.tsv` with a cause key. `spec_traps.py` turns a cause seen on
+  two features into a line in `wiki/known-issues/spec-traps.md`, flags a rule that still fails (write a
+  check script instead), lists rules quiet for 90 days for review, and shows failed passes per feature
+  by month, which should go down. `/wrap` runs it.
+- **The factory module** for new repos: `/new-repo` scaffolds the baseline, `/factory` runs one feature
+  from spec to results. The spec gate is a script (`spec_check.py`): sections filled, cited
+  architecture files exist, every spec trap answered. Hidden scenarios are written and run by separate
+  `claude -p` sessions locked to a few tools, in a folder outside every repo that the repos' sessions
+  are denied; only symptoms come back. No AI grades the spec: the AI review we measured caught 0 of 4
+  real reviewer findings, so an AI critic stays an optional extra until it is backtested.
+
+## What changed in 0.6.0
+
+- **Wiki pages know when the code moved under them.** `modules/metrics/templates/page_drift.py`
+  lists, for each code file a page cites, the commits by other tickets since the page's last edit,
+  each marked PROD, PRE-PROD, TESTING or MERGED from git on every run (new optional
+  `os-config.yaml` `releases` section). Nothing is stored, so nothing goes stale. Pages describe
+  production: `wiki-lint` flags only PROD changes, and `ticket-impact` shows every stage for the
+  pages it loads.
+- **Meetings become acceptance scenarios.** `ticket-impact` searches transcripts in `wiki/raw/`
+  and writes Given / When / Then scenarios, each naming its source and timestamp.
+- **Evidence level on every test.** `ticket-testing` results carry Real, Fallback or Simulated,
+  with the blocker named below Real (`known-issues/verification.md`).
+- **Rework cause and time to production.** `pr-metrics.tsv` gains `released` and `rework`
+  (`bug`, `req`, `bug+req`), written by `/wrap`.
+- **Test-data rule** in `known-issues/verification.md`: build what you own, mock what you don't.
 
 ## What changed in 0.5.0
 
@@ -242,18 +272,18 @@ any time.
 
 The flow spends tokens. `docs/visualiser.html` ships an interactive estimator
 (pick difficulty, quick vs deep, path, and model rate); the table below is a
-snapshot at Opus 4.8 rates ($5 / $1M input, $25 / $1M output), assuming ~45% of
-input is served from prompt cache.
+snapshot at Opus 5.5 list rates ($4 / $1M input, $20 / $1M output, checked 2026-12-10), assuming ~45% of
+input is served from prompt cache (billed at 0.1x, as in the estimator).
 
 | Ticket | Path | Mode | ~Input | ~Output | ~Cost |
 |---|---|---|---|---|---|
-| Trivial | quick | quick | 60k | 11k | ~$0.45 |
-| Small | quick | quick | 100k | 19k | ~$0.75 |
-| Medium | quick | quick | 170k | 31k | ~$1.30 |
-| Medium | full | quick | 265k | 44k | ~$1.90 |
-| Large | quick | quick | 305k | 56k | ~$2.30 |
-| Large | full | deep | 1.0M | 127k | ~$6.20 |
-| Cross-repo epic | full | deep | 1.7M | 211k | ~$10 |
+| Trivial | quick | quick | 60k | 11k | ~$0.36 |
+| Small | quick | quick | 100k | 19k | ~$0.62 |
+| Medium | quick | quick | 170k | 31k | ~$1.02 |
+| Medium | full | quick | 265k | 44k | ~$1.51 |
+| Large | quick | quick | 305k | 56k | ~$1.85 |
+| Large | full | deep | 1.0M | 127k | ~$4.92 |
+| Cross-repo epic | full | deep | 1.7M | 211k | ~$8.27 |
 
 **Quick vs deep.** Quick runs each skill as a single agent pass. Deep fans out to
 parallel subagents for wide independent tracks, multiplying input ~2.1× and output
@@ -285,9 +315,9 @@ rates in the estimator (top of the `<script>` block in `visualiser.html`).
 
 ```
 .claude-plugin/     plugin + marketplace manifests
-skills/             the 13 skills (SKILL.md each)
+skills/             the 21 skills (SKILL.md each)
 archive/skills/     skills cut in 0.3.0, not loaded
-modules/            optional add-ons: rtk, caveman, codegraph, statusline, plugins, metrics (MODULE.md each)
+modules/            optional add-ons: rtk, caveman, codegraph, statusline, plugins, metrics, factory (MODULE.md each)
 template/           workspace scaffold (/os-init copies its contents to your workspace root)
   CLAUDE.md         entry point: the ticket flow, boundaries, memory layers
   os-config.yaml    repos, seams, ticket source, environments (app URL + DB connections)
